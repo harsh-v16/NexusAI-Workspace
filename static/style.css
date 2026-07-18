@@ -1,0 +1,299 @@
+/* Reset & Core Aesthetics */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    /* Premium dark futuristic slate background */
+    background-color: #070a13;
+    color: #f8fafc;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Insane Full-Screen Landing Overlay */
+.welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #070a13;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.5s;
+    overflow: hidden;
+}
+
+/* Ambient Neon Orbs behind layout */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.15;
+    z-index: 1;
+    pointer-events: none;
+}
+.orb-1 {
+    top: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: #3b82f6;
+}
+.orb-2 {
+    bottom: -10%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: #1d4ed8;
+}
+
+/* Immersive Full Screen Dynamic Text Hub */
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 0 30px;
+    animation: contentFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-icon {
+    font-size: 3.5rem;
+    margin-bottom: 24px;
+    display: inline-block;
+    animation: neonPulse 2s infinite ease-in-out;
+}
+
+.welcome-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    min-height: 90px;
+}
+
+/* Deep Cyberpunk Electric Blue Span */
+.brand-text {
+    background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Dynamic Cursor Effect */
+.welcome-title::after {
+    content: '_';
+    animation: blinkCursor 0.8s step-end infinite;
+    color: #3b82f6;
+    margin-left: 4px;
+}
+
+.welcome-subtitle {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 45px;
+    font-weight: 400;
+}
+
+/* Premium Tech Interaction Button */
+.launch-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 42px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+    letter-spacing: -0.2px;
+}
+
+.launch-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.45);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.launch-btn .arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+    margin-left: 6px;
+}
+
+.launch-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Working Dashboard Framework Container */
+.container {
+    width: 100%;
+    max-width: 850px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.main-heading {
+    text-align: center;
+    font-size: 2.75rem;      
+    color: #ffffff;        
+    margin-bottom: 40px;   
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+h2 {
+    margin-bottom: 16px;
+    color: #f1f5f9;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* Advanced Dark Dashboard Forms */
+form {
+    margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    font-size: 15px;
+    background: #1e293b;
+    color: #f8fafc;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+    color: #64748b;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #3b82f6;
+    background: #0f172a;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    outline: none;
+}
+
+/* High-Impact CTA Buttons */
+button[type="submit"] {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+/* Polished Neural Response Containers */
+#answer, #summary {
+    margin-top: 15px;
+    padding: 20px;
+    background: #1e293b;
+    border-left: 4px solid #3b82f6;
+    border-radius: 12px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    font-size: 15px;
+}
+
+#answer:empty, #summary:empty {
+    display: none;
+}
+
+/* Style parsed markdown lists and headers inside your output boxes */
+#answer ul, #summary ul, #answer ol, #summary ol {
+    margin-left: 20px;
+    padding-left: 5px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+#answer li, #summary li {
+    margin-bottom: 6px;
+}
+
+#answer h3, #summary h3 {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-size: 1.15rem;
+}
+
+#ans-loading, #summary-loading {
+    margin-top: 15px;
+    color: #60a5fa;
+    font-weight: 500;
+    font-style: italic;
+    animation: pulseText 1.5s infinite ease-in-out;
+}
+
+hr {
+    margin: 40px 0;
+    border: none;
+    border-top: 1px solid #1e293b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Global Keyframe Animations */
+@keyframes contentFadeUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes blinkCursor {
+    from, to { color: transparent }
+    50% { color: #3b82f6; }
+}
+@keyframes neonPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(59,130,246,0)); }
+    50% { transform: scale(1.06); filter: drop-shadow(0 0 15px rgba(59,130,246,0.6)); }
+}
+@keyframes pulseText {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}

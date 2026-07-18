@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Markdown Parser to cleanly render raw headers and bold lists -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <!-- Insane Full-Screen Futuristic Welcome Screen -->
+    <div id="welcome-screen" class="welcome-overlay">
+        <!-- Ambient Background Light Effects -->
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        
+        <div class="welcome-content">
+            <div class="welcome-icon">⚡</div>
+            <h1 class="welcome-title" id="typewriter-title"></h1>
+            <p class="welcome-subtitle">
+                Next-generation orchestration intelligence. Process complex natural language workflows 
+                and compile high-impact context summaries through a fully unified neural engine.
+            </p>
+            <button class="launch-btn" onclick="launchDashboard()">
+                Initialize System <span class="arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- The Active Dashboard View (Hidden initially) -->
+    <h1 class="main-heading hidden" id="dashboard-title">NexusAI Workspace</h1>
+
+    <div class="container hidden" id="dashboard-container">
+
+        <h2>Ask Anything</h2>
+        <form id="askForm">
+            <input type="text" name="question" placeholder="Ask a smart question..." required>
+            <button type="submit">Execute Request</button>
+        </form>
+        <p id="ans-loading" style="display: none;">Computing responses...</p>
+        <div id="answer"></div>
+
+        <hr>
+
+        <h2>Summarize Email</h2>
+        <form id="emailForm">
+            <textarea name="email" placeholder="Paste complex raw text or email logs here..." required></textarea>
+            <button type="submit">Generate Digest</button>
+        </form>
+        <p id="summary-loading" style="display: none;">Parsing context nodes...</p>
+        <div id="summary"></div>
+
+    </div>
+
+<script>
+    // Flawless Typewriter Animation Execution
+    document.addEventListener("DOMContentLoaded", () => {
+        const titleText = "Welcome to NexusAI Workspace";
+        const container = document.getElementById("typewriter-title");
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < titleText.length) {
+                container.textContent += titleText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40); // 40ms per letter for a crisp typing rhythm
+            } else {
+                const baseText = "Welcome to ";
+                const highlightText = "NexusAI Workspace";
+                container.innerHTML = `${baseText}<span class="brand-text">${highlightText}</span>`;
+            }
+        }
+        typeWriter();
+    });
+
+    // Clean Transition from Landing to Dashboard
+    function launchDashboard() {
+        const welcome = document.getElementById("welcome-screen");
+        welcome.style.opacity = "0";
+        welcome.style.visibility = "hidden";
+        
+        document.getElementById("dashboard-title").classList.remove("hidden");
+        document.getElementById("dashboard-container").classList.remove("hidden");
+    }
+
+    // Submit Handler: Ask Anything
+    document.getElementById("askForm").onsubmit = async (e) => {
+        e.preventDefault();
+        let formData = new FormData(e.target);
+        let loading = document.getElementById("ans-loading");
+        let output = document.getElementById("answer");
+        
+        output.innerHTML = "";
+        loading.style.display = "block";
+
+        let res = await fetch("/ask", { method: "POST", body: formData });
+        let data = await res.json();
+        
+        // Parse raw markdown blocks safely into rendered HTML elements
+        output.innerHTML = marked.parse(data.response);
+        loading.style.display = "none";
+    };
+
+    // Submit Handler: Email Summarizer
+    document.getElementById("emailForm").onsubmit = async (e) => {
+        e.preventDefault();
+        let formData = new FormData(e.target);
+        let loading = document.getElementById("summary-loading");
+        let output = document.getElementById("summary");
+        
+        output.innerHTML = "";
+        loading.style.display = "block";
+
+        let res = await fetch("/summarize", { method: "POST", body: formData });
+        let data = await res.json();
+        
+        // Parse raw markdown blocks safely into rendered HTML elements
+        output.innerHTML = marked.parse(data.response);
+        loading.style.display = "none";
+    };
+</script>
+
+</body>
+</html>
