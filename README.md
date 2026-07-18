@@ -8,7 +8,7 @@
 [![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Interactive-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Coming%20Soon-blue?style=for-the-badge)](#)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://nexusai-workspace-1.onrender.com/)
 
 > An AI-powered productivity workspace built using Flask and OpenAI GPT that provides intelligent question answering and email summarization through a modern web interface.
 
@@ -28,11 +28,9 @@ The backend is developed using Flask, while the frontend is built using HTML, CS
 
 # 🌐 Live Demo
 
-🚀 **Live Application:** **Coming Soon**
+🚀 **Live Application**
 
-> The application will be deployed on **Render**.
-
-**Live URL:** `Coming Soon`
+👉 https://nexusai-workspace-1.onrender.com/
 
 ---
 
@@ -172,7 +170,7 @@ Displayed to User
 
 <div align="center">
 
-<img src="images/landing_page.png" width="900">
+<img src="images/landing_page.png" width="700" alt="Landing Page">
 
 </div>
 
@@ -182,7 +180,7 @@ Displayed to User
 
 <div align="center">
 
-<img src="images/dashboard.png" width="900">
+<img src="images/dashboard.png" width="700" alt="Dashboard">
 
 </div>
 
